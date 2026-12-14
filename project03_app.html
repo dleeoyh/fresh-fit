@@ -1,0 +1,2140 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FRESH FIT - 신선한 식생활 관리</title>
+  <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+  <style>
+    :root {
+      --primary-green: #73A942;
+      --light-green-bg: #EBF3E3;
+      --dark-green: #538D22;
+      --bg-gray: #F4F6F3;
+      --card-bg: #FFFFFF;
+      --text-main: #222222;
+      --text-sub: #666666;
+      --danger-red: #D9534F;
+      --danger-bg: #FDECEA;
+      --border-color: #E2E8DF;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+    }
+
+    body {
+      background-color: #E9ECE7;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      padding: 20px;
+      color: var(--text-main);
+    }
+
+    .app-container {
+      width: 100%;
+      max-width: 1180px;
+      min-height: 760px;
+      background-color: var(--bg-gray);
+      border-radius: 28px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.08);
+      display: flex;
+      overflow: hidden;
+      border: 1px solid #FFFFFF;
+    }
+
+    /* 좌측 사이드바 */
+    .sidebar {
+      width: 250px;
+      background-color: var(--card-bg);
+      padding: 32px 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      border-right: 1px solid var(--border-color);
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 24px;
+      font-weight: 800;
+      color: var(--primary-green);
+      letter-spacing: -0.5px;
+      padding-left: 10px;
+      margin-bottom: 36px;
+      cursor: pointer;
+    }
+
+    .logo-icon {
+      width: 34px;
+      height: 34px;
+      background-color: var(--primary-green);
+      color: white;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+    }
+
+    .nav-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .nav-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 13px 16px;
+      border-radius: 12px;
+      cursor: pointer;
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--text-sub);
+      transition: all 0.2s ease;
+    }
+
+    .nav-item:hover {
+      background-color: #F6F9F4;
+      color: var(--primary-green);
+    }
+
+    .nav-item.active {
+      background-color: var(--light-green-bg);
+      color: var(--dark-green);
+    }
+
+    .nav-icon {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background-color: #F0F0F0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
+      transition: all 0.2s;
+    }
+
+    .nav-item.active .nav-icon {
+      background-color: var(--primary-green);
+      color: white;
+    }
+
+    /* 우측 메인 콘텐츠 */
+    .main-content {
+      flex: 1;
+      padding: 36px 40px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 24px;
+    }
+
+    /* 로그인 위젯 영역 */
+    .auth-widget {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--card-bg);
+      padding: 6px 14px;
+      border-radius: 22px;
+      border: 1px solid var(--border-color);
+      box-shadow: 0 2px 6px rgba(0,0,0,0.03);
+    }
+
+    .auth-user-name {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--dark-green);
+    }
+
+    .auth-btn {
+      background: var(--primary-green);
+      color: white;
+      border: none;
+      padding: 8px 16px;
+      border-radius: 18px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+    .auth-btn:hover { background-color: var(--dark-green); }
+
+    .auth-btn-sub {
+      background: #F0F4EC;
+      color: var(--text-sub);
+      border: none;
+      padding: 6px 12px;
+      border-radius: 16px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .auth-btn-sub:hover { background: #E2EBE0; color: var(--text-main); }
+
+    /* 모달 팝업 스타일 */
+    .modal-overlay {
+      position: fixed;
+      top: 0; left: 0; width: 100%; height: 100%;
+      background: rgba(0,0,0,0.45);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      z-index: 1000;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s;
+    }
+    .modal-overlay.show { opacity: 1; pointer-events: auto; }
+
+    .modal-box {
+      background: white;
+      padding: 32px;
+      border-radius: 24px;
+      width: 100%;
+      max-width: 380px;
+      box-shadow: 0 15px 35px rgba(0,0,0,0.12);
+      animation: modalUp 0.25s ease;
+    }
+
+    .modal-box input {
+      width: 100%;
+      padding: 11px 14px;
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      font-size: 14px;
+      outline: none;
+    }
+    .modal-box input:focus { border-color: var(--primary-green); }
+
+    @keyframes modalUp {
+      from { transform: translateY(15px); opacity: 0; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+
+    .page-section {
+      display: none;
+      animation: fadeIn 0.25s ease-in-out;
+    }
+
+    .page-section.active { display: block; }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* 홈 배너 */
+    .hero-banner {
+      background: linear-gradient(135deg, #FFFFFF 0%, #F7FAF5 100%);
+      border-radius: 20px;
+      padding: 28px 32px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 24px;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.03);
+    }
+
+    .hero-text h1 {
+      font-size: 24px;
+      line-height: 1.45;
+      font-weight: 700;
+    }
+
+    .hero-text span { color: var(--primary-green); }
+    .hero-emoji-art { font-size: 64px; letter-spacing: -8px; user-select: none; }
+
+    /* 3단 요약 카드 */
+    .summary-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+      margin-bottom: 24px;
+    }
+
+    .stat-card {
+      background-color: var(--card-bg);
+      padding: 20px 22px;
+      border-radius: 18px;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.03);
+      cursor: pointer;
+      transition: transform 0.2s;
+    }
+    .stat-card:hover { transform: translateY(-3px); }
+
+    .stat-icon {
+      width: 50px; height: 50px;
+      border-radius: 14px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 24px; flex-shrink: 0;
+    }
+
+    .icon-green { background-color: var(--primary-green); color: white; }
+    .icon-red { background-color: var(--danger-red); color: white; }
+
+    .stat-info p { font-size: 13px; color: var(--text-sub); margin-bottom: 4px; }
+    .stat-info h3 { font-size: 24px; font-weight: 800; }
+    .stat-info h3 span.unit { font-size: 15px; font-weight: 600; }
+
+    /* 하단 2단 상세 카드 */
+    .bottom-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 20px;
+    }
+
+    .panel-card {
+      background-color: var(--card-bg);
+      border-radius: 20px;
+      padding: 24px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.03);
+    }
+
+    .panel-header {
+      display: flex; justify-content: space-between; align-items: flex-start;
+      margin-bottom: 18px;
+    }
+
+    .panel-title { font-size: 18px; font-weight: 700; }
+    .panel-subtitle { font-size: 13px; color: var(--text-sub); margin-top: 3px; }
+
+    .pill-btn {
+      background-color: var(--primary-green);
+      color: white; border: none;
+      padding: 9px 18px; border-radius: 20px;
+      font-size: 13px; font-weight: 600;
+      cursor: pointer; display: inline-flex; align-items: center; gap: 5px;
+      white-space: nowrap; transition: background 0.2s;
+    }
+    .pill-btn:hover { background-color: var(--dark-green); }
+
+    .outline-btn {
+      background-color: var(--light-green-bg);
+      color: var(--dark-green);
+      border: 1px solid #CFE1BE;
+      padding: 7px 14px; border-radius: 18px;
+      font-size: 12px; font-weight: 700; cursor: pointer; transition: 0.2s;
+    }
+    .outline-btn:hover { background-color: #DCEAC9; }
+
+    /* 식재료 리스트 아이템 */
+    .ingredient-item {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 12px 16px; border: 1px solid var(--border-color);
+      border-radius: 14px; margin-bottom: 10px;
+      gap: 12px;
+    }
+
+    .ingredient-left { display: flex; align-items: center; gap: 14px; }
+
+    .food-info-col {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .food-name-text {
+      font-weight: 700;
+      font-size: 15px;
+      color: var(--text-main);
+    }
+
+    .food-expiry-text {
+      font-size: 12px;
+      color: var(--text-sub);
+    }
+
+    .food-thumb {
+      width: 42px; height: 42px; background-color: #F7F9F6;
+      border-radius: 12px; display: flex; align-items: center; justify-content: center;
+      font-size: 22px; flex-shrink: 0;
+    }
+
+    .d-day-badge {
+      background-color: var(--danger-bg); color: var(--danger-red);
+      font-weight: 700; font-size: 13px; padding: 5px 12px; border-radius: 12px;
+      white-space: nowrap;
+    }
+
+    .diet-type-card {
+      background: linear-gradient(180deg, #FFFFFF 0%, #F4F7EE 100%);
+      display: flex; flex-direction: column; justify-content: space-between;
+    }
+
+    .diet-highlight { color: var(--primary-green); font-size: 22px; font-weight: 800; margin-top: 4px; }
+    .diet-desc { font-size: 14px; color: var(--text-sub); line-height: 1.5; margin: 14px 0 20px 0; }
+
+    .sub-header { margin-bottom: 20px; }
+    .sub-header h2 { font-size: 22px; margin-bottom: 6px; }
+    .sub-header p { font-size: 14px; color: var(--text-sub); }
+
+    .input-group {
+      display: flex; gap: 10px; margin-bottom: 20px; align-items: center;
+    }
+
+    .input-group input {
+      padding: 11px 16px; border: 1px solid var(--border-color);
+      border-radius: 12px; font-size: 14px; outline: none; background-color: #FFFFFF; width: 100%;
+    }
+    .input-group input:focus { border-color: var(--primary-green); }
+
+    /* 날짜 입력 필드 스타일 */
+    .date-input-wrap {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: #FFFFFF;
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      padding: 0 14px;
+      height: 42px;
+      flex-shrink: 0;
+    }
+    .date-input-wrap:focus-within {
+      border-color: var(--primary-green);
+    }
+    .date-input-wrap label {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-sub);
+      white-space: nowrap;
+    }
+    .date-input-wrap input[type="date"] {
+      border: none;
+      padding: 0;
+      font-size: 14px;
+      color: var(--text-main);
+      cursor: pointer;
+      width: auto;
+    }
+
+    .recipe-grid {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 16px; margin-bottom: 28px;
+    }
+
+    .recipe-card {
+      background: white; border-radius: 16px; padding: 18px; border: 1px solid var(--border-color);
+    }
+
+    .recipe-tag {
+      display: inline-block; background: var(--light-green-bg); color: var(--dark-green);
+      font-size: 12px; font-weight: 700; padding: 4px 10px; border-radius: 8px; margin-bottom: 8px;
+    }
+
+    /* 설문조사 스타일 */
+    .survey-question-block {
+      padding: 18px 0;
+      border-bottom: 1px solid var(--border-color);
+    }
+    .survey-question-block:last-of-type {
+      border-bottom: none;
+    }
+    .survey-q-title {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--text-main);
+      margin-bottom: 12px;
+      line-height: 1.45;
+    }
+    .survey-options {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .survey-option-btn {
+      background-color: #F8FAF7;
+      border: 1px solid var(--border-color);
+      color: var(--text-main);
+      padding: 10px 16px;
+      border-radius: 12px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+    .survey-option-btn:hover {
+      border-color: var(--primary-green);
+      background-color: #F4F9EF;
+    }
+    .survey-option-btn.selected {
+      background-color: var(--light-green-bg);
+      border-color: var(--primary-green);
+      color: var(--dark-green);
+      font-weight: 700;
+    }
+    .survey-result-box {
+      margin-top: 20px;
+      background: linear-gradient(180deg, #FFFFFF 0%, #F5F9F1 100%);
+      border: 1px solid #CFE1BE;
+      border-radius: 18px;
+      padding: 22px;
+    }
+    .survey-type-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 14px;
+    }
+    .survey-type-chip {
+      font-size: 12px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background-color: #F1F4EE;
+      color: var(--text-sub);
+      font-weight: 600;
+    }
+    .survey-type-chip.current {
+      background-color: var(--primary-green);
+      color: #FFFFFF;
+    }
+    .survey-summary-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin: 14px 0 18px;
+    }
+    .survey-mini-card {
+      background: #FFFFFF;
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      padding: 12px 14px;
+    }
+    .survey-mini-card span {
+      display: block;
+      font-size: 12px;
+      color: var(--text-sub);
+      margin-bottom: 4px;
+    }
+    .survey-mini-card strong {
+      font-size: 14px;
+      color: var(--text-main);
+    }
+
+    /* 맞춤형 장보기 분석 요약 배너 & 배지 */
+    .shopping-insight-banner {
+      background: linear-gradient(135deg, #FFFFFF 0%, #F4F9EF 100%);
+      border: 1px solid #CFE1BE;
+      border-radius: 18px;
+      padding: 20px 22px;
+      margin-bottom: 18px;
+    }
+    .nutrient-pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 12px;
+    }
+    .nutrient-status-pill {
+      font-size: 12px;
+      font-weight: 700;
+      padding: 5px 12px;
+      border-radius: 999px;
+    }
+    .nutrient-ok {
+      background-color: var(--light-green-bg);
+      color: var(--dark-green);
+    }
+    .nutrient-low {
+      background-color: var(--danger-bg);
+      color: var(--danger-red);
+    }
+    .shopping-tag {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 6px;
+      background-color: var(--light-green-bg);
+      color: var(--dark-green);
+      margin-left: 6px;
+      vertical-align: middle;
+    }
+    .shopping-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    /* AI 채팅창 */
+    .ai-chat-panel {
+      background: #FFFFFF; border-radius: 20px; padding: 24px;
+      border: 1px solid var(--border-color); box-shadow: 0 6px 20px rgba(0,0,0,0.04);
+    }
+
+    .ai-chat-header {
+      display: flex; justify-content: space-between; align-items: center;
+      flex-wrap: wrap; gap: 10px; margin-bottom: 16px; padding-bottom: 14px;
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .chat-box {
+      height: 290px; overflow-y: auto; background-color: #F8FAF7;
+      border-radius: 16px; padding: 18px; display: flex; flex-direction: column;
+      gap: 14px; margin-bottom: 14px; border: 1px solid #EAEFE7;
+    }
+
+    .chat-msg {
+      max-width: 82%; padding: 13px 16px; border-radius: 16px;
+      font-size: 14px; line-height: 1.55; word-break: keep-all;
+    }
+    .chat-msg.ai {
+      align-self: flex-start; background-color: #FFFFFF;
+      border: 1px solid var(--border-color); border-top-left-radius: 4px; color: var(--text-main);
+    }
+    .chat-msg.user {
+      align-self: flex-end; background-color: var(--primary-green); color: #FFFFFF; border-top-right-radius: 4px;
+    }
+
+    .chat-quick-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+    .quick-chip {
+      background-color: #F2F5F0; border: 1px solid #E1E7DD; color: var(--text-sub);
+      font-size: 12px; padding: 6px 12px; border-radius: 16px; cursor: pointer; transition: 0.2s;
+    }
+    .quick-chip:hover { background-color: var(--light-green-bg); color: var(--dark-green); border-color: var(--primary-green); }
+
+    .empty-msg {
+      text-align: center; padding: 32px 14px; color: var(--text-sub);
+      font-size: 14px; line-height: 1.6; background-color: #FAFBF9;
+      border-radius: 14px; border: 1px dashed var(--border-color);
+    }
+
+    .toast {
+      position: fixed; bottom: 24px; right: 24px; background-color: #222; color: #fff;
+      padding: 12px 20px; border-radius: 12px; font-size: 14px; opacity: 0; pointer-events: none;
+      transition: opacity 0.3s; z-index: 999;
+    }
+    .toast.show { opacity: 1; }
+
+    /* 유형별 영양·장보기 가이드 */
+    .guide-chips { display:flex; flex-wrap:wrap; gap:8px; margin:14px 0 6px; }
+    .guide-chip { border:1px solid var(--border-color); background:#fff; color:var(--text-main); font-size:13px; font-weight:600; padding:7px 14px; border-radius:999px; cursor:pointer; }
+    .guide-chip.on { background:var(--primary-green); border-color:var(--primary-green); color:#fff; }
+    .guide-h { font-size:13px; font-weight:700; color:var(--text-sub); margin:20px 0 8px; }
+    .radar-wrap { display:grid; grid-template-columns: 260px 1fr; gap:20px; align-items:center; }
+    .rda-row { display:flex; flex-wrap:wrap; gap:8px; margin-top:10px; }
+    .rda-chip { background:#F4F6F3; border-radius:10px; padding:8px 12px; font-size:12px; color:var(--text-sub); }
+    .rda-chip b { display:block; font-size:14px; color:var(--text-main); }
+    .g-card { border:1px solid var(--border-color); border-radius:14px; padding:13px 16px; margin-bottom:8px; background:#fff; }
+    .g-card-top { display:flex; justify-content:space-between; align-items:center; gap:8px; }
+    .g-card-top strong { font-size:14px; }
+    .ev { font-size:11px; font-weight:700; padding:2px 9px; border-radius:999px; background:#E8F0FB; color:#2F6DB5; white-space:nowrap; }
+    .ev.ref { background:#EEE; color:#777; }
+    .g-card p { font-size:13px; margin-top:5px; line-height:1.5; }
+    .g-card small { color:var(--text-sub); font-size:12px; }
+    .waste-box { border-radius:16px; padding:16px 18px; margin-bottom:12px; border:1px solid var(--border-color); }
+    .waste-bar { height:8px; border-radius:6px; background:#EAEFE7; margin:10px 0 8px; overflow:hidden; }
+    .waste-bar i { display:block; height:100%; border-radius:6px; }
+    .risk-tag { font-size:11px; font-weight:700; padding:2px 8px; border-radius:6px; margin-left:6px; }
+    .risk-높음 { background:var(--danger-bg); color:var(--danger-red); }
+    .risk-보통 { background:#FFF4DC; color:#B07800; }
+    .risk-낮음 { background:var(--light-green-bg); color:var(--dark-green); }
+    .buy-row { display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap; }
+    .guide-note { font-size:11.5px; color:var(--text-sub); line-height:1.6; margin-top:18px; padding-top:12px; border-top:1px solid var(--border-color); }
+    @media (max-width: 860px) { .radar-wrap { grid-template-columns:1fr; } }
+
+    @media (max-width: 860px) {
+      .app-container { flex-direction: column; }
+      .sidebar { width: 100%; flex-direction: row; overflow-x: auto; padding: 16px; }
+      .logo { margin-bottom: 0; }
+      .nav-list { flex-direction: row; }
+      .summary-grid, .bottom-grid, .survey-summary-grid { grid-template-columns: 1fr; }
+      .input-group { flex-wrap: wrap; }
+      .ingredient-item { flex-direction: column; align-items: flex-start; }
+      .shopping-actions { width: 100%; justify-content: flex-end; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="app-container">
+  <!-- 좌측 네비게이션 -->
+  <aside class="sidebar">
+    <div>
+      <div class="logo" onclick="navigateTo('home')">
+        <div class="logo-icon">🥬</div>
+        FRESH FIT
+      </div>
+      <ul class="nav-list">
+        <li class="nav-item active" data-page="home" onclick="navigateTo('home')">
+          <div class="nav-icon">🏠</div> 홈
+        </li>
+        <li class="nav-item" data-page="fridge" onclick="navigateTo('fridge')">
+          <div class="nav-icon">🧊</div> 나의 냉장고
+        </li>
+        <li class="nav-item" data-page="analysis" onclick="navigateTo('analysis')">
+          <div class="nav-icon">📊</div> 식생활 분석
+        </li>
+        <li class="nav-item" data-page="shopping" onclick="navigateTo('shopping')">
+          <div class="nav-icon">🛒</div> 맞춤형 장보기
+        </li>
+        <li class="nav-item" data-page="recipe" onclick="navigateTo('recipe')">
+          <div class="nav-icon">🍳</div> 레시피 추천
+        </li>
+      </ul>
+    </div>
+
+    <ul class="nav-list">
+      <li class="nav-item" data-page="settings" onclick="navigateTo('settings')">
+        <div class="nav-icon">⚙️</div> 환경설정
+      </li>
+    </ul>
+  </aside>
+
+  <!-- 우측 메인 화면 -->
+  <main class="main-content">
+    <div class="top-bar">
+      <div id="breadcrumb" style="font-size: 13px; color: var(--text-sub); font-weight: 600;">
+        FRESH FIT &gt; 홈
+      </div>
+
+      <!-- 우측 상단 로그인 영역 -->
+      <div id="auth-container"></div>
+    </div>
+
+    <!-- 1. 홈 화면 -->
+    <section id="page-home" class="page-section active">
+      <div class="hero-banner">
+        <div class="hero-text">
+          <h1>안녕하세요!<br>오늘도 <span id="welcome-user-name">Fresh Fit</span>과 함께<br>신선한 식생활을 시작해요! 🌱</h1>
+        </div>
+        <div class="hero-emoji-art">🍅🥦🫑🥬</div>
+      </div>
+
+      <div class="summary-grid">
+        <div class="stat-card" onclick="navigateTo('fridge')">
+          <div class="stat-icon icon-green">🧊</div>
+          <div class="stat-info">
+            <p>냉장고 속 식재료</p>
+            <h3><span id="total-count">0</span> <span class="unit">개</span></h3>
+          </div>
+        </div>
+        <div class="stat-card" onclick="navigateTo('fridge')">
+          <div class="stat-icon icon-red">⚠️</div>
+          <div class="stat-info">
+            <p>소비 임박 식재료</p>
+            <h3><span id="urgent-count">0</span> <span class="unit">개</span></h3>
+          </div>
+        </div>
+        <div class="stat-card" onclick="navigateTo('analysis')">
+          <div class="stat-icon icon-green">🍃</div>
+          <div class="stat-info">
+            <p>이번 달 예상 폐기 절감</p>
+            <h3><span id="saved-weight">0</span> <span class="unit">kg</span></h3>
+          </div>
+        </div>
+      </div>
+
+      <div class="bottom-grid">
+        <div class="panel-card">
+          <div class="panel-header">
+            <div>
+              <div class="panel-title">소비 임박 식재료</div>
+              <div class="panel-subtitle">3일 이내 섭취를 권장해요!</div>
+            </div>
+            <button class="pill-btn" onclick="navigateTo('fridge')">전체보기 &gt;</button>
+          </div>
+          <div id="home-urgent-list"></div>
+        </div>
+
+        <div class="panel-card diet-type-card">
+          <div>
+            <div class="panel-title">나의 식생활 유형</div>
+            <div class="diet-highlight" id="home-diet-type">분석 대기중</div>
+            <p class="diet-desc" id="home-diet-desc">
+              식생활 분석 탭에서 설문을 완료하면<br>
+              6가지 식생활 유형 중 하나로 분석됩니다.
+            </p>
+          </div>
+          <div style="display:flex; justify-content:space-between; align-items:flex-end;">
+            <button class="pill-btn" onclick="navigateTo('analysis')">설문 · 분석 보기 &gt;</button>
+            <span style="font-size: 56px;">🍜🥗</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. 나의 냉장고 -->
+    <section id="page-fridge" class="page-section">
+      <div class="sub-header">
+        <h2>🧊 나의 냉장고 관리</h2>
+        <p id="fridge-sub-desc">로그인한 계정에 식재료 정보가 안전하게 저장됩니다.</p>
+      </div>
+
+      <div class="panel-card" style="margin-bottom: 20px;">
+        <div class="input-group">
+          <input type="text" id="new-food-name" placeholder="식재료명 (예: 오징어, 계란, 당근)" onkeypress="if(event.key==='Enter') addIngredient()" />
+
+          <!-- 달력 날짜 선택기 -->
+          <div class="date-input-wrap" onclick="document.getElementById('new-food-date').showPicker?.()">
+            <label for="new-food-date">📅 유통기한</label>
+            <input type="date" id="new-food-date" />
+          </div>
+
+          <button class="pill-btn" onclick="addIngredient()">+ 식재료 추가</button>
+        </div>
+        <div id="fridge-full-list"></div>
+      </div>
+    </section>
+
+    <!-- 3. 식생활 분석 (3문항 설문조사 + 6가지 유형 결과) -->
+    <section id="page-analysis" class="page-section">
+      <div class="sub-header">
+        <h2>📊 나의 식생활 설문 및 분석</h2>
+        <p>3가지 질문에 답하면 6가지 식생활 유형 중 나에게 맞는 결과를 알려드려요.</p>
+      </div>
+
+      <div id="analysis-gate" class="panel-card" style="display:none;">
+        <div class="empty-msg">
+          🔒 로그인이 필요한 기능입니다.<br>
+          로그인하면 설문 결과와 맞춤 영양·장보기 가이드가 내 계정에 저장됩니다.<br><br>
+          <button class="pill-btn" onclick="openLoginModal()">👤 지금 로그인 / 회원가입하기</button>
+        </div>
+      </div>
+
+      <div id="survey-panel" class="panel-card">
+        <div class="survey-question-block">
+          <div class="survey-q-title">1. 평소 일주일에 아침을 몇 번 드시나요?</div>
+          <div class="survey-options" data-question="breakfast">
+            <button type="button" class="survey-option-btn" data-value="주 5-7회" onclick="selectSurveyOption('breakfast', '주 5-7회')">주 5-7회</button>
+            <button type="button" class="survey-option-btn" data-value="3-4회" onclick="selectSurveyOption('breakfast', '3-4회')">3-4회</button>
+            <button type="button" class="survey-option-btn" data-value="1-2회" onclick="selectSurveyOption('breakfast', '1-2회')">1-2회</button>
+            <button type="button" class="survey-option-btn" data-value="거의 안 먹음" onclick="selectSurveyOption('breakfast', '거의 안 먹음')">거의 안 먹음</button>
+          </div>
+        </div>
+
+        <div class="survey-question-block">
+          <div class="survey-q-title">2. 평소 일주일에 집 밖 음식(식당·배달·포장·편의점·급식)을 몇 끼 드시나요?</div>
+          <div class="survey-options" data-question="outside">
+            <button type="button" class="survey-option-btn" data-value="7끼 이상" onclick="selectSurveyOption('outside', '7끼 이상')">7끼 이상</button>
+            <button type="button" class="survey-option-btn" data-value="1-6끼" onclick="selectSurveyOption('outside', '1-6끼')">1-6끼</button>
+            <button type="button" class="survey-option-btn" data-value="1끼 미만" onclick="selectSurveyOption('outside', '1끼 미만')">1끼 미만</button>
+          </div>
+        </div>
+
+        <div class="survey-question-block">
+          <div class="survey-q-title">3. 저녁은 주로 누구와 드시나요?</div>
+          <div class="survey-options" data-question="dinner">
+            <button type="button" class="survey-option-btn" data-value="혼자" onclick="selectSurveyOption('dinner', '혼자')">혼자</button>
+            <button type="button" class="survey-option-btn" data-value="다른 사람과" onclick="selectSurveyOption('dinner', '다른 사람과')">다른 사람과</button>
+            <button type="button" class="survey-option-btn" data-value="저녁을 주 2회 이하로 먹음" onclick="selectSurveyOption('dinner', '저녁을 주 2회 이하로 먹음')">저녁을 주 2회 이하로 먹음</button>
+          </div>
+        </div>
+
+        <div style="display:flex; gap:10px; flex-wrap:wrap; margin-top:20px;">
+          <button type="button" class="pill-btn" onclick="submitSurvey()">설문 결과 보기</button>
+          <button type="button" class="auth-btn-sub" style="padding:9px 16px;" onclick="resetSurvey()">선택 초기화</button>
+        </div>
+
+        <div id="survey-result-container"></div>
+      </div>
+    </section>
+
+    <!-- 4. 맞춤형 장보기 (식생활 유형 + 냉장고 재료 자동 분석 추천) -->
+    <section id="page-shopping" class="page-section">
+      <div class="sub-header">
+        <h2>🛒 맞춤형 장보기 추천</h2>
+        <p>식생활 분석 결과와 현재 냉장고 속 식재료·영양 균형을 자동으로 계산해 추천합니다.</p>
+      </div>
+
+      <div id="shopping-insight-area"></div>
+
+      <div class="panel-card">
+        <div class="panel-header">
+          <div>
+            <div class="panel-title">자동 추천 장보기 리스트</div>
+            <div class="panel-subtitle" id="shopping-list-subtitle">설문 결과와 냉장고 재료를 바탕으로 선별된 품목입니다.</div>
+          </div>
+          <button class="outline-btn" onclick="navigateTo('analysis')">설문 다시하기 &gt;</button>
+        </div>
+        <div id="shopping-recommendation-list"></div>
+      </div>
+    </section>
+
+    <!-- 5. 레시피 추천 + AI 셰프 -->
+    <section id="page-recipe" class="page-section">
+      <div class="sub-header">
+        <h2>🍳 소비 임박 식재료 맞춤 레시피 (공공 DB 연동)</h2>
+        <p>식품안전나라 조리식품 레시피 DB를 조회하여 임박 재료를 소진할 수 있는 요리를 추천합니다.</p>
+      </div>
+
+      <div class="input-group">
+        <input type="text" id="recipe-keyword" value="양파" placeholder="검색할 식재료 입력 (예: 양상추, 당근, 계란)" onkeypress="if(event.key==='Enter') fetchPublicRecipeDB()" />
+        <button class="pill-btn" onclick="fetchPublicRecipeDB()">공공 DB 레시피 조회</button>
+      </div>
+
+      <div id="recipe-results" class="recipe-grid"></div>
+
+      <!-- AI 셰프 채팅 영역 -->
+      <div class="ai-chat-panel">
+        <div class="ai-chat-header">
+          <div>
+            <h3 style="font-size: 18px; display:flex; align-items:center; gap:8px;">
+              🤖 Fresh Fit AI 셰프 상담소
+            </h3>
+            <p style="font-size: 13px; color: var(--text-sub); margin-top: 3px;">
+              지금 냉장고에 있는 재료만 알려주시면 초간단 레시피를 추천해 드려요!
+            </p>
+          </div>
+          <button class="outline-btn" onclick="askWithMyFridge()">
+            🧊 내 냉장고 재료로 바로 추천받기
+          </button>
+        </div>
+
+        <div class="chat-box" id="chat-box">
+          <div class="chat-msg ai">
+            안녕하세요! <strong>Fresh Fit AI 셰프</strong>입니다 👨‍🍳<br>
+            냉장고에 있는 재료를 말씀해 주시면(예: <em>"계란이랑 당근밖에 없는데 뭐 해먹지?"</em>), 집에 있는 기본 양념으로 만들 수 있는 초간단 레시피를 바로 추천해 드릴게요!
+          </div>
+        </div>
+
+        <div class="chat-quick-chips">
+          <button class="quick-chip" onclick="sendQuickPrompt('나 지금 계란이랑 당근밖에 없는데 이걸로 할 수 있는 요리가 뭐가 있을까?')">🥚🥕 계란+당근 요리 추천</button>
+          <button class="quick-chip" onclick="sendQuickPrompt('양파랑 닭가슴살로 10분 만에 만들 수 있는 자취 요리 알려줘')">🧅🍗 양파+닭가슴살 10분 요리</button>
+          <button class="quick-chip" onclick="sendQuickPrompt('두부랑 김치만 있는데 간단한 반찬 추천해줘')">🧊🥘 두부+김치 초간단 반찬</button>
+        </div>
+
+        <div class="input-group" style="margin-bottom: 0;">
+          <input type="text" id="chat-input" placeholder="예: 나 지금 계란이랑 당근밖에 없는데 뭐 만들 수 있을까?" onkeypress="if(event.key==='Enter') sendChatMessage()" />
+          <button class="pill-btn" onclick="sendChatMessage()">전송</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. 환경설정 -->
+    <section id="page-settings" class="page-section">
+      <div class="sub-header">
+        <h2>⚙️ 환경설정 및 API 연동 설정</h2>
+        <p>공공데이터 API 키와 AI API 키를 입력하면 실시간 데이터와 연동됩니다.</p>
+      </div>
+      <div class="panel-card" style="margin-bottom: 16px;">
+        <p style="font-size: 14px; font-weight: 600; margin-bottom: 8px;">1. 식품안전나라 공공 DB 인증키 (COOKRCP01)</p>
+        <div class="input-group" style="margin-bottom: 0;">
+          <input type="text" id="api-key-input" placeholder="발급받은 공공 API Key를 입력하세요" />
+          <button class="pill-btn" onclick="saveApiKey()">저장</button>
+        </div>
+      </div>
+
+      <div class="panel-card">
+        <p style="font-size: 14px; font-weight: 600; margin-bottom: 8px;">2. Google Gemini AI API 키 (선택 사항)</p>
+        <div class="input-group" style="margin-bottom: 0;">
+          <input type="password" id="gemini-key-input" placeholder="AIza... 형태의 Gemini API Key 입력" />
+          <button class="pill-btn" onclick="saveGeminiKey()">저장</button>
+        </div>
+      </div>
+    </section>
+  </main>
+</div>
+
+<!-- 로그인 / 회원가입 모달 팝업 -->
+<div id="auth-modal" class="modal-overlay">
+  <div class="modal-box">
+    <h3 style="font-size: 20px; font-weight: 700; margin-bottom: 6px;">✨ Fresh Fit 로그인</h3>
+    <p style="font-size: 13px; color: var(--text-sub); margin-bottom: 22px;">
+      이름과 전화번호를 입력하면 기존 계정으로 로그인되거나 자동으로 신규 가입됩니다!
+    </p>
+
+    <div style="margin-bottom: 14px;">
+      <label style="font-size: 13px; font-weight: 600; display:block; margin-bottom: 6px;">이름</label>
+      <input type="text" id="login-name" placeholder="예: 홍길동" />
+    </div>
+
+    <div style="margin-bottom: 24px;">
+      <label style="font-size: 13px; font-weight: 600; display:block; margin-bottom: 6px;">전화번호</label>
+      <input type="text" id="login-phone" placeholder="예: 01012345678" onkeypress="if(event.key==='Enter') processLogin()" />
+    </div>
+
+    <div style="display: flex; gap: 10px;">
+      <button class="pill-btn" style="flex:1; justify-content:center;" onclick="processLogin()">시작하기</button>
+      <button class="auth-btn-sub" style="padding: 10px 16px;" onclick="closeLoginModal()">취소</button>
+    </div>
+  </div>
+</div>
+
+<div id="toast" class="toast">알림 메시지</div>
+
+<script>
+  // 1. 식재료 이모티콘 자동 매칭 사전
+  function getFoodIcon(foodName) {
+    const name = foodName.replace(/\s+/g, '');
+    const iconRules = [
+      { keywords: ['양파', '적양파', '쪽파', '대파', '파채'], icon: '🧅' },
+      { keywords: ['당근'], icon: '🥕' },
+      { keywords: ['상추', '양상추', '배추', '알배추', '깻잎', '시금치', '청경채', '부추', '샐러드', '채소', '야채'], icon: '🥬' },
+      { keywords: ['토마토', '방울토마토'], icon: '🍅' },
+      { keywords: ['파프리카', '피망', '고추', '청양고추'], icon: '🫑' },
+      { keywords: ['브로콜리', '콜리플라워'], icon: '🥦' },
+      { keywords: ['감자', '알감자'], icon: '🥔' },
+      { keywords: ['고구마'], icon: '🍠' },
+      { keywords: ['마늘', '다진마늘', '생강'], icon: '🧄' },
+      { keywords: ['버섯', '팽이', '새송이', '표고', '느타리', '양송이'], icon: '🍄' },
+      { keywords: ['오이', '애호박', '단호박', '호박'], icon: '🥒' },
+      { keywords: ['가지'], icon: '🍆' },
+      { keywords: ['옥수수', '콘'], icon: '🌽' },
+      { keywords: ['아보카도'], icon: '🥑' },
+      { keywords: ['콩나물', '숙주', '콩'], icon: '🌱' },
+      { keywords: ['닭', '치킨', '가슴살', '안심', '닭다리'], icon: '🍗' },
+      { keywords: ['계란', '달걀', '메추리알', '란'], icon: '🥚' },
+      { keywords: ['돼지', '삼겹살', '목살', '앞다리', '제육', '햄', '스팸', '베이컨', '소시지'], icon: '🥓' },
+      { keywords: ['소고기', '한우', '스테이크', '차돌', '불고기'], icon: '🥩' },
+      { keywords: ['생선', '고등어', '연어', '갈치', '참치'], icon: '🐟' },
+      { keywords: ['새우', '대하'], icon: '🦐' },
+      { keywords: ['오징어', '낙지', '문어'], icon: '🦑' },
+      { keywords: ['우유', '두유'], icon: '🥛' },
+      { keywords: ['치즈', '모짜렐라', '체다'], icon: '🧀' },
+      { keywords: ['버터', '생크림', '요거트'], icon: '🧈' },
+      { keywords: ['두부', '순두부'], icon: '🧊' },
+      { keywords: ['만두'], icon: '🥟' },
+      { keywords: ['어묵', '오뎅', '떡', '떡볶이'], icon: '🍢' },
+      { keywords: ['김치', '깍두기'], icon: '🥘' },
+      { keywords: ['빵', '식빵', '모닝빵', '베이글'], icon: '🍞' },
+      { keywords: ['밥', '햇반', '쌀', '현미'], icon: '🍚' },
+      { keywords: ['면', '파스타', '라면', '우동', '소면'], icon: '🍝' }
+    ];
+
+    for (const rule of iconRules) {
+      if (rule.keywords.some(k => name.includes(k))) return rule.icon;
+    }
+    return '🥗';
+  }
+
+  // 2. 날짜 계산 헬퍼 함수들
+  function getTodayISO(offsetDays = 0) {
+    const d = new Date();
+    d.setDate(d.getDate() + offsetDays);
+    const yyyy = d.getFullYear();
+    const mm = String(d.getMonth() + 1).padStart(2, '0');
+    const dd = String(d.getDate()).padStart(2, '0');
+    return `${yyyy}-${mm}-${dd}`;
+  }
+
+  function calculateRemainingDays(expiryDateStr) {
+    const today = new Date();
+    today.setHours(0, 0, 0, 0);
+
+    const [y, m, d] = expiryDateStr.split('-').map(Number);
+    const target = new Date(y, m - 1, d);
+    target.setHours(0, 0, 0, 0);
+
+    const diffMs = target - today;
+    return Math.round(diffMs / (1000 * 60 * 60 * 24));
+  }
+
+  function formatKoreanDate(expiryDateStr) {
+    const [y, m, d] = expiryDateStr.split('-');
+    return `${y}.${m}.${d}까지`;
+  }
+
+  function formatDdayBadge(days) {
+    if (days > 0) return `D-${days}`;
+    if (days === 0) return `D-Day (오늘까지)`;
+    return `기한만료 (+${Math.abs(days)}일)`;
+  }
+
+  // 3. 로그인 및 유저별 데이터 관리
+  let currentUser = JSON.parse(localStorage.getItem('freshfit_current_user')) || null;
+  let draftSurvey = { breakfast: null, outside: null, dinner: null };
+
+  const ALL_DIET_TYPES = [
+    '집밥·혼밥형',
+    '보통·혼밥형',
+    '외식·혼밥형',
+    '집밥·동반형',
+    '외식·동반형',
+    '아침결식형'
+  ];
+
+  function getUserSuffix() {
+    if (!currentUser) return 'guest';
+    return currentUser.phone.replace(/[^0-9]/g, '') || currentUser.phone;
+  }
+
+  function getIngredientsKey() {
+    if (!currentUser) return null;
+    return 'freshfit_user_fridge_' + getUserSuffix();
+  }
+
+  function getSurveyKey() {
+    return 'freshfit_survey_' + getUserSuffix();
+  }
+
+  function getCheckedShoppingKey() {
+    return 'freshfit_shopping_checked_' + getUserSuffix();
+  }
+
+  function getStoredIngredients() {
+    if (!currentUser) return [];
+    const key = getIngredientsKey();
+    const saved = localStorage.getItem(key);
+    if (!saved) return [];
+
+    let items = JSON.parse(saved);
+    let migrated = false;
+    items = items.map(item => {
+      if (!item.expiryDate && typeof item.dday === 'number') {
+        migrated = true;
+        return { name: item.name, expiryDate: getTodayISO(item.dday) };
+      }
+      return item;
+    });
+    if (migrated) saveStoredIngredients(items);
+    return items;
+  }
+
+  function saveStoredIngredients(items) {
+    if (!currentUser) return;
+    localStorage.setItem(getIngredientsKey(), JSON.stringify(items));
+  }
+
+  function getSavedSurvey() {
+    if (!currentUser) return null;
+    const saved = localStorage.getItem(getSurveyKey());
+    return saved ? JSON.parse(saved) : null;
+  }
+
+  function saveSurveyData(data) {
+    localStorage.setItem(getSurveyKey(), JSON.stringify(data));
+  }
+
+  function clearSurveyData() {
+    localStorage.removeItem(getSurveyKey());
+  }
+
+  function getCheckedShoppingList() {
+    const saved = localStorage.getItem(getCheckedShoppingKey());
+    return saved ? JSON.parse(saved) : [];
+  }
+
+  function toggleShoppingCheck(itemName) {
+    const checked = getCheckedShoppingList();
+    const idx = checked.indexOf(itemName);
+    if (idx > -1) {
+      checked.splice(idx, 1);
+      showToast(`'${itemName}' 장보기 체크를 해제했습니다.`);
+    } else {
+      checked.push(itemName);
+      showToast(`'${itemName}' 장보기 목록에 체크되었습니다!`);
+    }
+    localStorage.setItem(getCheckedShoppingKey(), JSON.stringify(checked));
+    renderSmartShopping();
+  }
+
+  function quickAddRecommendedToFridge(foodName, defaultDays = 7) {
+    if (!currentUser) {
+      showToast('냉장고에 바로 등록하려면 먼저 로그인해주세요!');
+      openLoginModal();
+      return;
+    }
+    const rawIngredients = getStoredIngredients();
+    rawIngredients.push({ name: foodName, expiryDate: getTodayISO(defaultDays) });
+    saveStoredIngredients(rawIngredients);
+    syncAllViews();
+    showToast(`${getFoodIcon(foodName)} '${foodName}'이(가) 나의 냉장고(D-${defaultDays})에 등록되었습니다!`);
+  }
+
+  // 4. 6가지 식생활 유형 판정 로직
+  function buildSurveyDiagnosis(survey) {
+    const { breakfast, outside, dinner } = survey;
+    let typeTitle = '';
+
+    if (breakfast === '1-2회' || breakfast === '거의 안 먹음') {
+      typeTitle = '아침결식형';
+    } else if (dinner === '혼자') {
+      if (outside === '1끼 미만') {
+        typeTitle = '집밥·혼밥형';
+      } else if (outside === '1-6끼') {
+        typeTitle = '보통·혼밥형';
+      } else {
+        typeTitle = '외식·혼밥형';
+      }
+    } else if (dinner === '다른 사람과') {
+      if (outside === '7끼 이상') {
+        typeTitle = '외식·동반형';
+      } else {
+        typeTitle = '집밥·동반형';
+      }
+    } else {
+      if (outside === '7끼 이상') {
+        typeTitle = '외식·혼밥형';
+      } else if (outside === '1끼 미만') {
+        typeTitle = '집밥·혼밥형';
+      } else {
+        typeTitle = '보통·혼밥형';
+      }
+    }
+
+    const typeProfiles = {
+      '집밥·혼밥형': {
+        typeSummary: '아침을 규칙적으로 챙기고 집에서 혼자 식사하는 비중이 높은 유형입니다. 식재료가 남지 않도록 1인분 소분과 유통기한 관리가 핵심이에요.',
+        tips: [
+          '혼자 요리할 때 애매하게 남는 채소·두부는 소분 밀폐 보관해 신선도를 유지하세요.',
+          '유통기한이 3일 이내로 남은 재료부터 1인분 덮밥·볶음 요리로 빠르게 소진해 보세요.'
+        ]
+      },
+      '보통·혼밥형': {
+        typeSummary: '아침 식사를 챙기면서 집밥과 집 밖 식사를 병행하는 혼자 식사 유형입니다. 주중 외식 빈도에 맞춰 장보기 양을 조절하면 식재료 폐기를 줄일 수 있어요.',
+        tips: [
+          '일주일 외식 횟수를 고려해 신선 채소는 한 번에 많은 양보다 소포장 위주로 구매하세요.',
+          '집에서 먹는 날에는 냉장고 임박 재료를 활용한 10분 간편 집밥 레시피를 추천합니다.'
+        ]
+      },
+      '외식·혼밥형': {
+        typeSummary: '혼자 식사하는 경우가 많고 식당·배달·편의점 등 집 밖 음식 이용 빈도가 높은 유형입니다. 나트륨·영양 불균형과 방치된 식재료 관리에 주의가 필요해요.',
+        tips: [
+          '집 밖 식사가 잦을수록 냉장고 속 식재료가 잊히기 쉬우니 소비 임박 알림을 수시로 확인하세요.',
+          '주 2~3회만이라도 계란·채소·닭가슴살을 활용한 간단한 집밥으로 영양 균형을 맞춰 보세요.'
+        ]
+      },
+      '집밥·동반형': {
+        typeSummary: '아침 식사를 꾸준히 챙기고 가족·동반자와 함께 집에서 식사하는 비중이 높은 안정적인 유형입니다. 계획적인 식단 구성과 대용량 재료 순환이 잘 맞아요.',
+        tips: [
+          '함께 식사하는 인원에 맞춰 주간 식단을 미리 짜두면 중복 구매와 잔여 식재료를 크게 줄일 수 있습니다.',
+          '소비 임박 식재료를 중심으로 반찬이나 국·찌개 메뉴를 먼저 구성해 보세요.'
+        ]
+      },
+      '외식·동반형': {
+        typeSummary: '아침을 챙기면서도 모임·외식·배달 등 다른 사람과 집 밖에서 식사하는 빈도가 높은 유형입니다. 외부 식사 일정에 맞춘 유연한 냉장고 관리가 중요해요.',
+        tips: [
+          '외식 약속이 많은 주에는 신선도가 짧은 잎채소·유제품 구매량을 평소보다 줄여 보세요.',
+          '집에서 식사하는 날에는 가벼운 샐러드나 저염 채소 요리로 속을 편안하게 관리해 보세요.'
+        ]
+      },
+      '아침결식형': {
+        typeSummary: '일주일에 아침 식사를 2회 이하로 먹거나 거의 거르는 유형입니다. 공복 시간이 길어 점심·저녁에 과식하거나 외식·간편식 의존도가 높아지기 쉬워요.',
+        tips: [
+          '바쁜 아침에는 계란, 두유, 바나나, 토마토처럼 조리 없이 5분 안에 먹을 수 있는 재료부터 냉장고에 구비해 보세요.',
+          '점심과 저녁 식사에서 단백질과 식이섬유를 의식적으로 보충해 하루 영양 밸런스를 맞추는 것이 좋습니다.'
+        ]
+      }
+    };
+
+    return {
+      typeTitle,
+      typeSummary: typeProfiles[typeTitle].typeSummary,
+      tips: typeProfiles[typeTitle].tips
+    };
+  }
+
+  // 4-2. 식생활 분석 결과 + 냉장고 식재료 기반 맞춤형 장보기 자동 산출
+  function analyzeFridgeNutrients(ingredients) {
+    const proteinKeywords = ['닭', '가슴살', '계란', '달걀', '두부', '순두부', '돼지', '삼겹살', '소고기', '한우', '생선', '고등어', '연어', '참치', '새우', '오징어', '콩', '우유', '두유', '치즈'];
+    const veggieKeywords = ['양파', '당근', '상추', '양상추', '배추', '깻잎', '시금치', '브로콜리', '토마토', '방울토마토', '파프리카', '오이', '애호박', '버섯', '콩나물', '숙주', '채소', '야채', '샐러드'];
+    const carbKeywords = ['밥', '햇반', '쌀', '현미', '빵', '식빵', '면', '파스타', '감자', '고구마', '떡'];
+
+    const activeItems = ingredients.filter(i => calculateRemainingDays(i.expiryDate) >= 0);
+
+    const proteins = activeItems.filter(i => proteinKeywords.some(k => i.name.includes(k)));
+    const veggies = activeItems.filter(i => veggieKeywords.some(k => i.name.includes(k)));
+    const carbs = activeItems.filter(i => carbKeywords.some(k => i.name.includes(k)));
+
+    return {
+      activeCount: activeItems.length,
+      proteins,
+      veggies,
+      carbs,
+      hasName: (kw) => activeItems.some(i => i.name.includes(kw))
+    };
+  }
+
+  function renderSmartShopping() {
+    const insightArea = document.getElementById('shopping-insight-area');
+    const listArea = document.getElementById('shopping-recommendation-list');
+    const subtitleEl = document.getElementById('shopping-list-subtitle');
+    if (!insightArea || !listArea) return;
+
+    const savedSurvey = getSavedSurvey();
+    const hasSurvey = savedSurvey && savedSurvey.breakfast && savedSurvey.outside && savedSurvey.dinner;
+    const diagnosis = hasSurvey ? buildSurveyDiagnosis(savedSurvey) : null;
+
+    const rawIngredients = getStoredIngredients();
+    const nutrientStatus = analyzeFridgeNutrients(rawIngredients);
+    const checkedItems = getCheckedShoppingList();
+
+    // 상단 분석 배너 렌더링
+    const proteinLow = nutrientStatus.proteins.length === 0;
+    const veggieLow = nutrientStatus.veggies.length === 0;
+    const carbLow = nutrientStatus.carbs.length === 0;
+
+    insightArea.innerHTML = `
+      <div class="shopping-insight-banner">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+          <div>
+            <span class="recipe-tag" style="margin-bottom:4px;">자동 영양 · 습관 매칭</span>
+            <h3 style="font-size:17px;">
+              ${diagnosis ? `나의 식생활 유형: <span style="color:var(--primary-green);">${diagnosis.typeTitle}</span>` : '식생활 설문 미완료 (냉장고 재료 기준 추천 중)'}
+            </h3>
+          </div>
+          ${!diagnosis ? `<button class="pill-btn" onclick="navigateTo('analysis')">설문하고 정밀 추천받기 &gt;</button>` : ''}
+        </div>
+        <p style="font-size:13px; color:var(--text-sub); margin-top:6px;">
+          ${currentUser
+            ? `${currentUser.name}님의 냉장고 신선 식재료 ${nutrientStatus.activeCount}개를 분석해 부족한 영양소와 식습관 맞춤 품목을 골랐습니다.`
+            : '로그인 후 냉장고 재료를 등록하고 설문을 완료하면 더욱 정확한 개인 맞춤 장보기가 생성됩니다.'}
+        </p>
+        <div class="nutrient-pill-row">
+          <span class="nutrient-status-pill ${proteinLow ? 'nutrient-low' : 'nutrient-ok'}">
+            🥩 단백질: ${proteinLow ? '부족 (보충 필요)' : `보유 ${nutrientStatus.proteins.length}종`}
+          </span>
+          <span class="nutrient-status-pill ${veggieLow ? 'nutrient-low' : 'nutrient-ok'}">
+            🥦 채소·식이섬유: ${veggieLow ? '부족 (보충 필요)' : `보유 ${nutrientStatus.veggies.length}종`}
+          </span>
+          <span class="nutrient-status-pill ${carbLow ? 'nutrient-low' : 'nutrient-ok'}">
+            🍚 탄수화물·곡류: ${carbLow ? '적음 (간편식 보완)' : `보유 ${nutrientStatus.carbs.length}종`}
+          </span>
+        </div>
+      </div>
+    `;
+
+    // 추천 품목 후보군 생성 (우선순위 점수 기반 중복 제거)
+    const recommendations = [];
+    const seenNames = new Set();
+
+    function pushRec(item) {
+      if (seenNames.has(item.name)) return;
+      // 이미 냉장고에 동일 키워드 재료가 넉넉하면 중복 추천 회피
+      if (item.skipIfKeyword && nutrientStatus.hasName(item.skipIfKeyword)) return;
+      seenNames.add(item.name);
+      recommendations.push(item);
+    }
+
+    // 1순위: 냉장고에 부족한 필수 영양소 보충
+    if (proteinLow) {
+      pushRec({
+        name: '유정란 10구',
+        badge: '단백질 보충',
+        reason: '현재 냉장고에 단백질 식재료가 부족해 활용도가 가장 높은 완전단백질 식품을 추천해요.',
+        days: 14,
+        skipIfKeyword: '계란'
+      });
+      pushRec({
+        name: '무항생제 닭가슴살',
+        badge: '고단백 · 저지방',
+        reason: '냉장고 속 부족한 단백질을 채우고 볶음·샐러드에 10분 내 조리하기 좋습니다.',
+        days: 5,
+        skipIfKeyword: '닭'
+      });
+    }
+
+    if (veggieLow) {
+      pushRec({
+        name: '국내산 브로콜리',
+        badge: '식이섬유 · 비타민',
+        reason: '냉장고 내 채소류가 부족합니다. 데쳐서 보관하면 며칠간 간편하게 비타민을 보충할 수 있어요.',
+        days: 5,
+        skipIfKeyword: '브로콜리'
+      });
+      pushRec({
+        name: '방울토마토 1팩',
+        badge: '항산화 · 간편섭취',
+        reason: '별도 조리 없이 씻어서 바로 먹을 수 있어 부족한 채소·과일 섭취를 손쉽게 늘려줍니다.',
+        days: 6,
+        skipIfKeyword: '토마토'
+      });
+    }
+
+    // 2순위: 6가지 식생활 유형별 맞춤 추천
+    if (diagnosis) {
+      switch (diagnosis.typeTitle) {
+        case '아침결식형':
+          pushRec({
+            name: '무가당 두유 1팩',
+            badge: '아침결식형 맞춤',
+            reason: '바쁜 아침 식사를 거를 때 공복감을 줄이고 식물성 단백질을 1분 만에 챙길 수 있어요.',
+            days: 30,
+            skipIfKeyword: '두유'
+          });
+          pushRec({
+            name: '통밀 식빵',
+            badge: '5분 아침 루틴',
+            reason: '계란이나 토마토만 곁들여도 든든한 아침 한 끼가 완성됩니다.',
+            days: 5,
+            skipIfKeyword: '빵'
+          });
+          break;
+
+        case '외식·혼밥형':
+          pushRec({
+            name: '소포장 모듬 샐러드',
+            badge: '외식·혼밥형 맞춤',
+            reason: '잦은 외식·배달로 부족해지기 쉬운 식이섬유를 1인분씩 남김없이 보충해 보세요.',
+            days: 3,
+            skipIfKeyword: '샐러드'
+          });
+          pushRec({
+            name: '연두부 2입',
+            badge: '나트륨 균형',
+            reason: '외식 위주 식단에서 부족한 담백한 단백질을 조리 없이 간편하게 채워줍니다.',
+            days: 7,
+            skipIfKeyword: '두부'
+          });
+          break;
+
+        case '외식·동반형':
+          pushRec({
+            name: '파프리카 2입',
+            badge: '외식·동반형 맞춤',
+            reason: '외식·모임이 많은 주간에 비타민과 수분을 보충하고 잎채소보다 보관 기간이 넉넉합니다.',
+            days: 7,
+            skipIfKeyword: '파프리카'
+          });
+          pushRec({
+            name: '그릭 요거트',
+            badge: '장 건강 · 가벼운 한 끼',
+            reason: '외식 다음 날 속을 편안하게 정돈하고 간식이나 아침 대용으로 활용하기 좋습니다.',
+            days: 10,
+            skipIfKeyword: '요거트'
+          });
+          break;
+
+        case '집밥·혼밥형':
+          pushRec({
+            name: '찌개용 두부 1모',
+            badge: '집밥·혼밥형 맞춤',
+            reason: '1인분 집밥에서 구이·조림·국물 요리에 두루 쓰이며 냉장고 자투리 채소와 궁합이 좋아요.',
+            days: 7,
+            skipIfKeyword: '두부'
+          });
+          pushRec({
+            name: '냉동 새우살',
+            badge: '소분 보관 추천',
+            reason: '혼밥 시 필요한 만큼만 꺼내 볶음밥이나 파스타에 넣을 수 있어 식재료 폐기 걱정이 적습니다.',
+            days: 30,
+            skipIfKeyword: '새우'
+          });
+          break;
+
+        case '보통·혼밥형':
+          pushRec({
+            name: '애호박 1개',
+            badge: '보통·혼밥형 맞춤',
+            reason: '집밥과 외식을 병행할 때 볶음·된장국 등 다양한 집밥 메뉴에 빠르게 소진하기 좋은 채소입니다.',
+            days: 6,
+            skipIfKeyword: '애호박'
+          });
+          pushRec({
+            name: '현미 즉석밥',
+            badge: '균형 한 끼',
+            reason: '집에서 식사하는 날 냉장고 속 반찬·임박 재료와 함께 건강한 집밥을 차리기 좋습니다.',
+            days: 60,
+            skipIfKeyword: '밥'
+          });
+          break;
+
+        case '집밥·동반형':
+          pushRec({
+            name: '생연어 또는 고등어 필렛',
+            badge: '집밥·동반형 맞춤',
+            reason: '함께 먹는 집밥 식탁에서 오메가-3와 양질의 단백질을 동시에 챙길 수 있는 메인 식재료입니다.',
+            days: 3,
+            skipIfKeyword: '고등어'
+          });
+          pushRec({
+            name: '새송이버섯 1봉',
+            badge: '집밥 반찬 · 국거리',
+            reason: '구이·볶음·찌개 어디에나 어울려 가족·동반자와 함께하는 식단 구성을 풍성하게 해줍니다.',
+            days: 6,
+            skipIfKeyword: '버섯'
+          });
+          break;
+      }
+    }
+
+    // 3순위: 냉장고 보유 재료와 시너지가 나는 기본 보완 품목 (최소 4개 보장)
+    pushRec({
+      name: '양파 2입 소포장',
+      badge: '기본 요리 시너지',
+      reason: '냉장고 속 기존 식재료들과 함께 볶음·국물 요리의 맛을 살려주는 필수 기본 채소입니다.',
+      days: 14,
+      skipIfKeyword: '양파'
+    });
+    pushRec({
+      name: '당근 1개',
+      badge: '베타카로틴 보충',
+      reason: '보관 기간이 길고 계란·고기·채소 요리에 색감과 영양을 더해줍니다.',
+      days: 12,
+      skipIfKeyword: '당근'
+    });
+    pushRec({
+      name: '국산 콩나물',
+      badge: '가성비 식이섬유',
+      reason: '국·무침·볶음으로 빠르게 조리 가능해 부족한 채소 반찬을 손쉽게 채울 수 있습니다.',
+      days: 4,
+      skipIfKeyword: '콩나물'
+    });
+
+    const finalItems = recommendations.slice(0, 5);
+    subtitleEl.innerText = diagnosis
+      ? `'${diagnosis.typeTitle}' 패턴과 냉장고 영양 상태를 반영한 맞춤 추천 ${finalItems.length}건입니다.`
+      : `현재 냉장고 보유 식재료를 분석해 추천한 품목 ${finalItems.length}건입니다.`;
+
+    listArea.innerHTML = finalItems.map(item => {
+      const isChecked = checkedItems.includes(item.name);
+      const icon = getFoodIcon(item.name);
+      return `
+        <div class="ingredient-item" style="${isChecked ? 'background-color:#F8FBF5; border-color:#CFE1BE;' : ''}">
+          <div class="ingredient-left">
+            <div class="food-thumb">${icon}</div>
+            <div class="food-info-col">
+              <div>
+                <span class="food-name-text" style="${isChecked ? 'text-decoration:line-through; color:var(--text-sub);' : ''}">${item.name}</span>
+                <span class="shopping-tag">${item.badge}</span>
+              </div>
+              <span class="food-expiry-text">${item.reason}</span>
+            </div>
+          </div>
+          <div class="shopping-actions">
+            <button type="button" class="outline-btn" onclick="quickAddRecommendedToFridge('${item.name}', ${item.days})">+ 냉장고 등록</button>
+            <button type="button" class="pill-btn" style="${isChecked ? 'background-color:#538D22;' : ''}" onclick="toggleShoppingCheck('${item.name}')">
+              ${isChecked ? '✓ 담김' : '장보기 담기'}
+            </button>
+          </div>
+        </div>
+      `;
+    }).join('');
+  }
+
+  function highlightSurveyButtons() {
+    ['breakfast', 'outside', 'dinner'].forEach(q => {
+      const container = document.querySelector(`.survey-options[data-question="${q}"]`);
+      if (!container) return;
+      container.querySelectorAll('.survey-option-btn').forEach(btn => {
+        btn.classList.toggle('selected', btn.dataset.value === draftSurvey[q]);
+      });
+    });
+  }
+
+  function selectSurveyOption(question, value) {
+    if (!currentUser) { showToast('로그인 후 이용할 수 있어요!'); openLoginModal(); return; }
+    draftSurvey[question] = value;
+    highlightSurveyButtons();
+  }
+
+  function renderSurveyResult(survey) {
+    const container = document.getElementById('survey-result-container');
+    if (!container) return;
+
+    if (!survey) {
+      container.innerHTML = '';
+      return;
+    }
+
+    const diagnosis = buildSurveyDiagnosis(survey);
+    const typeChipsHtml = ALL_DIET_TYPES.map(t => `
+      <span class="survey-type-chip ${t === diagnosis.typeTitle ? 'current' : ''}">${t}</span>
+    `).join('');
+
+    container.innerHTML = `
+      <div class="survey-result-box">
+        <span class="recipe-tag">식생활 유형 판정 결과</span>
+        <div class="survey-type-chips">${typeChipsHtml}</div>
+        <h3 style="font-size: 22px; color: var(--primary-green); margin-bottom: 6px;">${diagnosis.typeTitle}</h3>
+        <p style="font-size: 14px; color: var(--text-sub); line-height: 1.55;">${diagnosis.typeSummary}</p>
+
+        <div class="survey-summary-grid">
+          <div class="survey-mini-card">
+            <span>1. 주간 아침 횟수</span>
+            <strong>${survey.breakfast}</strong>
+          </div>
+          <div class="survey-mini-card">
+            <span>2. 주간 집 밖 식사</span>
+            <strong>${survey.outside}</strong>
+          </div>
+          <div class="survey-mini-card">
+            <span>3. 저녁 식사 형태</span>
+            <strong>${survey.dinner}</strong>
+          </div>
+        </div>
+
+        <ul style="padding-left: 18px; color: var(--text-main); font-size: 14px; line-height: 1.65; margin-bottom: 18px;">
+          ${diagnosis.tips.map(t => `<li>${t}</li>`).join('')}
+        </ul>
+
+        <div style="display:flex; gap:10px; flex-wrap:wrap;">
+          <button type="button" class="pill-btn" onclick="navigateTo('shopping')">🛒 맞춤형 장보기 결과 보기 &gt;</button>
+          <button type="button" class="outline-btn" onclick="navigateTo('recipe')">맞춤 레시피 보러가기 &gt;</button>
+        </div>
+      </div>
+      <div id="type-guide-area"></div>
+    `;
+    myDietType = diagnosis.typeTitle;
+    myWaste = wasteRisk(survey);
+    renderTypeGuide(myDietType);
+  }
+
+  // ===== 유형별 영양 · 장보기 · 폐기 위험 가이드 =====
+  // ※ 아래 수치는 화면 구성을 위한 '예시 데이터'입니다. 실제 통계(식품소비행태조사·국민건강영양조사)로 교체하세요.
+  let myDietType = null, myWaste = null;
+  const NUTRIENTS = ['단백질', '칼슘', '철', '비타민A', '비타민C'];
+  const RDA = [['단백질', '65 g'], ['칼슘', '800 mg'], ['철', '10 mg'], ['비타민A', '800 μg RAE'], ['비타민C', '100 mg']];
+  // buy: [품목, 권장 구매량, 냉장고 키워드, 보관일수, 폐기위험, 메모]
+  const TYPE_GUIDE = {
+    '집밥·혼밥형': { radar: [88, 58, 72, 50, 52], desc: '아침은 거의 매일, 외식은 주 1끼 미만, 저녁은 주로 혼자',
+      need: [['비타민A', '당근·시금치·달걀 → 손질 당근 소포장, 냉동 시금치', '보통'], ['비타민C', '파프리카·브로콜리·귤·키위 → 냉동 브로콜리, 낱개 과일', '보통'], ['칼슘', '우유·요거트·두부·멸치 → 200mL 소용량 우유, 떠먹는 요거트', '보통']],
+      more: [['채소 반찬', '소분 냉동 채소로 매 끼 한 줌씩', '참고']], less: [['포화지방', '튀김·가공육 대신 구이·찜 메뉴', '참고']],
+      buy: [['두부', '1모 (소포장)', '두부', 7, '보통', '개봉하면 2일 안에 먹기'], ['달걀', '10구 이하', '계란', 21, '낮음', '보관이 길어 버릴 일이 적어요'], ['시금치(냉동 권장)', '냉동 1봉', '시금치', 90, '낮음', '생 시금치는 4일이면 시들어 많이 사면 버려요']] },
+    '보통·혼밥형': { radar: [88, 57, 72, 48, 50], desc: '아침은 챙기고, 외식은 주 1~6끼, 저녁은 주로 혼자',
+      need: [['비타민A', '당근·시금치·달걀 → 손질 당근 소포장', '보통'], ['비타민C', '파프리카·브로콜리·귤 → 냉동 브로콜리', '보통']],
+      more: [['낱개 과일', '껍질 쓰레기가 적은 것', '참고']], less: [['나트륨', '국물은 건더기 위주로', '참고']],
+      buy: [['당근', '2~3개 (소포장)', '당근', 12, '낮음', '냉장 보관 오래 가요'], ['브로콜리', '1송이', '브로콜리', 5, '보통', '데쳐서 소분하면 5일 더 가요'], ['소용량 우유', '200mL × 2', '우유', 10, '낮음', '1L는 혼자 다 못 마실 수 있어요']] },
+    '외식·혼밥형': { radar: [80, 50, 66, 42, 40], desc: '외식은 주 7끼 이상, 저녁은 주로 혼자',
+      need: [['비타민C', '파프리카·브로콜리·키위 → 냉동 브로콜리', '보통'], ['칼슘', '우유·요거트·두부 → 떠먹는 요거트', '보통']],
+      more: [['채소', '집밥 한 끼는 채소 중심으로', '보통']], less: [['나트륨', '국물·소스는 절반만', '보통'], ['포화지방', '튀김·가공육 줄이기', '참고']],
+      buy: [['냉동 브로콜리', '1봉', '브로콜리', 180, '낮음', '외식이 잦아도 상하지 않아요'], ['요거트', '4입', '요거트', 10, '보통', '아침 대용으로 소진'], ['소포장 샐러드', '주 1팩만', '샐러드', 3, '높음', '외식이 잦으면 가장 먼저 버려져요']] },
+    '집밥·동반형': { radar: [95, 64, 82, 55, 58], desc: '아침은 거의 매일, 외식은 적고, 저녁은 다른 사람과',
+      need: [['비타민A', '당근·시금치·달걀', '보통'], ['칼슘', '우유·두부·멸치', '보통']],
+      more: [['생선', '주 2회 구이·조림', '보통']], less: [['포화지방', '삼겹살·튀김은 주 1회로', '참고']],
+      buy: [['생선 필렛', '2토막', '고등어', 3, '높음', '당일~이틀 안에 조리, 나머지는 냉동'], ['두부', '2모', '두부', 7, '보통', '찌개·부침으로 분산'], ['파프리카', '3개', '파프리카', 7, '보통', '볶음·생식 모두 가능']] },
+    '외식·동반형': { radar: [93, 61, 78, 47, 49], desc: '아침은 거의 매일, 외식은 하루 1끼 이상, 저녁은 주로 다른 사람과',
+      need: [['비타민A', '당근·시금치·달걀 → 손질 당근 소포장, 냉동 시금치', '보통'], ['비타민C', '파프리카·브로콜리·귤·키위 → 냉동 브로콜리, 낱개 과일', '보통'], ['칼슘', '우유·요거트·두부·멸치 → 200mL 소용량 우유', '보통']],
+      more: [['과일', '낱개 과일, 냉동 과일 (껍질 쓰레기가 적은 것)', '참고']], less: [['나트륨', '저염 제품, 국물 적게 먹기', '참고'], ['포화지방', '튀김·가공육 대신 구이·찜 메뉴, 살코기', '보통']],
+      buy: [['냉동 브로콜리', '1봉', '브로콜리', 180, '낮음', '약속이 많은 주에도 안전'], ['낱개 과일', '3~4개', '과일', 5, '높음', '외식 약속 많은 주엔 더 줄이세요'], ['소용량 우유', '200mL × 2', '우유', 10, '낮음', '아침 대용']] },
+    '아침결식형': { radar: [78, 52, 64, 45, 47], desc: '아침은 주 2회 이하, 점심·저녁에 몰아서 식사',
+      need: [['단백질', '달걀·두유 → 조리 없이 먹는 삶은 달걀', '보통'], ['비타민C', '토마토·귤 → 방울토마토', '보통']],
+      more: [['간편 단백질', '삶은 달걀·두유로 아침 보충', '보통']], less: [['과식', '점심·저녁 몰아먹기 줄이기', '참고']],
+      buy: [['달걀', '10구', '계란', 21, '낮음', '삶아두면 아침 5초 컷'], ['무가당 두유', '소팩 6입', '두유', 30, '낮음', '상온 보관 가능'], ['바나나', '3~4개', '바나나', 5, '높음', '한 송이 사면 반은 물러요']] }
+  };
+
+  function wasteRisk(sv) {
+    let s = 0;
+    if (sv.outside === '7끼 이상') s += 2; else if (sv.outside === '1-6끼') s += 1;
+    if (sv.dinner === '혼자') s += 1;
+    if (sv.breakfast === '1-2회' || sv.breakfast === '거의 안 먹음') s += 1;
+    if (s >= 3) return { lv: '높음', pct: 85, color: '#D9534F', msg: '집 밖 식사나 결식이 잦아 신선식품이 냉장고에서 상할 가능성이 커요. 신선식품은 3~4일치만 사고, 나머지는 냉동·상온 식품으로 채우세요.' };
+    if (s === 2) return { lv: '보통', pct: 55, color: '#E0A100', msg: '일부 신선식품은 남을 수 있어요. 잎채소·생선·과일은 소량씩, 보관이 긴 품목은 넉넉히 사도 괜찮아요.' };
+    return { lv: '낮음', pct: 25, color: '#73A942', msg: '집에서 먹는 비중이 높아 식재료 순환이 좋아요. 다만 혼자 먹는다면 소포장 위주로 사는 게 안전해요.' };
+  }
+
+  function radarSvg(vals) {
+    const cx = 130, cy = 115, R = 72;
+    const pt = (i, r) => { const a = (-90 + i * 72) * Math.PI / 180; return [cx + r * Math.cos(a), cy + r * Math.sin(a)]; };
+    const ring = f => NUTRIENTS.map((_, i) => pt(i, R * f).join(',')).join(' ');
+    const data = vals.map((v, i) => pt(i, R * Math.min(v, 100) / 100).join(',')).join(' ');
+    const labels = NUTRIENTS.map((n, i) => { const [x, y] = pt(i, R + 22); return `<text x="${x}" y="${y}" font-size="11" text-anchor="middle" fill="#666">${n} ${vals[i]}</text>`; }).join('');
+    const axes = NUTRIENTS.map((_, i) => { const [x, y] = pt(i, R); return `<line x1="${cx}" y1="${cy}" x2="${x}" y2="${y}" stroke="#E2E8DF"/>`; }).join('');
+    return `<svg viewBox="0 0 260 235" width="100%" role="img" aria-label="영양소 섭취 레이더 차트">
+      <polygon points="${ring(1)}" fill="none" stroke="#E2E8DF"/><polygon points="${ring(0.5)}" fill="none" stroke="#E2E8DF"/>${axes}
+      <polygon points="${data}" fill="rgba(115,169,66,.25)" stroke="#538D22" stroke-width="2"/>${labels}</svg>`;
+  }
+
+  function renderTypeGuide(type) {
+    const box = document.getElementById('type-guide-area');
+    const g = TYPE_GUIDE[type];
+    if (!box || !g) return;
+    const mine = type === myDietType;
+    const ings = getStoredIngredients().filter(i => calculateRemainingDays(i.expiryDate) >= 0);
+    const soon = ings.filter(i => calculateRemainingDays(i.expiryDate) <= 3).length;
+    const card = (a, b, ev) => `<div class="g-card"><div class="g-card-top"><strong>${a}</strong><span class="ev ${ev === '참고' ? 'ref' : ''}">근거 ${ev}</span></div><p>${b}</p></div>`;
+
+    const chips = ALL_DIET_TYPES.map(t => `<button type="button" class="guide-chip ${t === type ? 'on' : ''}" onclick="renderTypeGuide('${t}')">${t}${t === myDietType ? ' (나)' : ''}</button>`).join('');
+
+    const waste = mine && myWaste ? `
+      <div class="waste-box" style="background:#FFFDF6;">
+        <strong style="font-size:15px;">🗑️ 내 폐기 위험도: <span style="color:${myWaste.color}">${myWaste.lv}</span></strong>
+        <div class="waste-bar"><i style="width:${myWaste.pct}%; background:${myWaste.color}"></i></div>
+        <p style="font-size:13px; line-height:1.55;">${myWaste.msg}</p>
+        ${currentUser ? `<p style="font-size:12px; color:var(--text-sub); margin-top:6px;">지금 냉장고에는 소비 임박 재료가 ${soon}개 있어요. ${soon > 0 ? '새로 사기 전에 먼저 소진하세요.' : '새로 장을 봐도 좋아요.'}</p>` : ''}
+      </div>` : '';
+
+    const buy = g.buy.map(([name, qty, kw, days, risk, memo]) => {
+      const has = ings.some(i => i.name.includes(kw));
+      return `<div class="g-card"><div class="buy-row">
+        <div><strong style="font-size:14px;">${name}</strong> <span style="font-size:13px;">· ${qty}</span><span class="risk-tag risk-${risk}">폐기 ${risk}</span>
+        <p>${has ? '✅ 냉장고에 있어요 — 이번엔 사지 않아도 돼요' : memo}</p><small>보관 약 ${days}일</small></div>
+        ${has ? '' : `<button type="button" class="outline-btn" onclick="quickAddRecommendedToFridge('${name}', ${Math.min(days, 14)})">+ 냉장고 등록</button>`}
+      </div></div>`;
+    }).join('');
+
+    box.innerHTML = `<div class="panel-card" style="margin-top:20px;">
+      <div class="panel-title">${mine ? '나와 같은 유형의 영양 섭취' : type + ' 영양 섭취'}</div>
+      <div class="guide-chips">${chips}</div>
+      <p class="panel-subtitle">${g.desc}</p>
+      <div class="radar-wrap">
+        <div>${radarSvg(g.radar)}</div>
+        <div><p style="font-size:13px; color:var(--text-sub); line-height:1.55;">권장섭취량 대비 충족도(%)예요. 내 섭취량이 아니라 같은 유형의 평균이고, 100에 가까울수록 충분해요.</p>
+          <div class="rda-row">${RDA.map(([n, v]) => `<div class="rda-chip">${n}<b>${v}</b></div>`).join('')}</div>
+          <p style="font-size:11px; color:var(--text-sub); margin-top:8px;">하루 권장량 (성인 남성 예시)</p></div>
+      </div>
+      ${waste}
+      <div class="guide-h">🛒 ${mine ? '이번 주 이만큼만 사세요' : type + ' 추천 구매량'}</div>${buy}
+      <div class="guide-h">부족해지기 쉬운 영양소</div>${g.need.map(n => card(...n)).join('')}
+      <div class="guide-h">식품군 늘리기</div>${g.more.map(n => card(...n)).join('')}
+      <div class="guide-h">식품군 줄이기</div>${g.less.map(n => card(...n)).join('')}
+      <p class="guide-note">※ 그래프와 수치는 화면 구성용 예시 데이터이며, 내 섭취량이 아니라 유형별 1인가구 평균을 가정한 값입니다. 권장섭취량은 한국인 영양소 섭취기준 성인 기준이고, 식품 예시는 일반 영양 정보입니다.</p>
+    </div>`;
+  }
+
+  function submitSurvey() {
+    if (!currentUser) { showToast('설문 결과를 저장하려면 먼저 로그인해주세요!'); openLoginModal(); return; }
+    if (!draftSurvey.breakfast || !draftSurvey.outside || !draftSurvey.dinner) {
+      showToast('1번부터 3번 문항까지 모두 선택해 주세요!');
+      return;
+    }
+    const payload = { ...draftSurvey, updatedAt: new Date().toISOString() };
+    saveSurveyData(payload);
+    renderSurveyResult(payload);
+    syncAllViews();
+    showToast(`분석 완료! '${buildSurveyDiagnosis(payload).typeTitle}' 맞춤 장보기도 업데이트되었습니다.`);
+  }
+
+  function resetSurvey() {
+    draftSurvey = { breakfast: null, outside: null, dinner: null };
+    clearSurveyData();
+    highlightSurveyButtons();
+    renderSurveyResult(null);
+    syncAllViews();
+    showToast('설문 선택이 초기화되었습니다.');
+  }
+
+  function loadSurveyForCurrentUser() {
+    const saved = getSavedSurvey();
+    if (saved) {
+      draftSurvey = {
+        breakfast: saved.breakfast || null,
+        outside: saved.outside || null,
+        dinner: saved.dinner || null
+      };
+    } else {
+      draftSurvey = { breakfast: null, outside: null, dinner: null };
+    }
+    highlightSurveyButtons();
+    renderSurveyResult(saved);
+  }
+
+  const pageNames = {
+    home: '홈',
+    fridge: '나의 냉장고',
+    analysis: '식생활 분석',
+    shopping: '맞춤형 장보기',
+    recipe: '레시피 추천',
+    settings: '환경설정'
+  };
+
+  // 5. 전체 화면 동기화 렌더링
+  function applyAnalysisGate() {
+    const gate = document.getElementById('analysis-gate');
+    const panel = document.getElementById('survey-panel');
+    if (!gate || !panel) return;
+    gate.style.display = currentUser ? 'none' : 'block';
+    panel.style.display = currentUser ? 'block' : 'none';
+  }
+
+  function syncAllViews() {
+    renderAuthWidget();
+    applyAnalysisGate();
+
+    const rawIngredients = getStoredIngredients();
+    const ingredients = rawIngredients.map((item, originalIndex) => ({
+      ...item,
+      originalIndex,
+      daysLeft: calculateRemainingDays(item.expiryDate)
+    }));
+
+    ingredients.sort((a, b) => a.daysLeft - b.daysLeft);
+
+    // (1) 나의 냉장고 전체 리스트 렌더링
+    const fullContainer = document.getElementById('fridge-full-list');
+    const fridgeSubDesc = document.getElementById('fridge-sub-desc');
+
+    if (fullContainer) {
+      if (!currentUser) {
+        fridgeSubDesc.innerText = '로그인 후 나만의 냉장고 식재료를 등록하고 관리할 수 있습니다.';
+        fullContainer.innerHTML = `
+          <div class="empty-msg">
+            🔒 로그인이 필요한 기능입니다.<br>
+            로그인하시면 등록한 식재료와 유통기한이 계정에 안전하게 저장됩니다.<br><br>
+            <button class="pill-btn" onclick="openLoginModal()">👤 지금 로그인 / 회원가입하기</button>
+          </div>
+        `;
+      } else {
+        fridgeSubDesc.innerText = `${currentUser.name}님의 냉장고에 저장된 식재료 목록입니다.`;
+        if (ingredients.length === 0) {
+          fullContainer.innerHTML = '<div class="empty-msg">아직 등록된 식재료가 없습니다.<br>위 입력창에서 식재료명과 유통기한 날짜를 선택해 추가해 보세요! 🥬</div>';
+        } else {
+          fullContainer.innerHTML = ingredients.map(item => {
+            const icon = getFoodIcon(item.name);
+            const isUrgent = item.daysLeft <= 3;
+            const badgeStyle = isUrgent ? '' : 'background:#EBF3E3; color:#538D22;';
+            return `
+              <div class="ingredient-item">
+                <div class="ingredient-left">
+                  <div class="food-thumb">${icon}</div>
+                  <div class="food-info-col">
+                    <span class="food-name-text">${item.name}</span>
+                    <span class="food-expiry-text">📅 유통기한: ${formatKoreanDate(item.expiryDate)}</span>
+                  </div>
+                </div>
+                <div style="display:flex; align-items:center; gap:12px;">
+                  <span class="d-day-badge" style="${badgeStyle}">${formatDdayBadge(item.daysLeft)}</span>
+                  <button onclick="removeIngredient(${item.originalIndex})" title="삭제" style="border:none; background:none; color:#999; font-size:16px; cursor:pointer; padding:4px;">✕</button>
+                </div>
+              </div>
+            `;
+          }).join('');
+        }
+      }
+    }
+
+    // (2) 홈 요약 카드 업데이트
+    const urgentItems = ingredients.filter(i => i.daysLeft <= 3);
+    document.getElementById('total-count').innerText = ingredients.length;
+    document.getElementById('urgent-count').innerText = urgentItems.length;
+    document.getElementById('saved-weight').innerText = currentUser && ingredients.length > 0
+      ? `약 ${(ingredients.length * 0.3).toFixed(1)}`
+      : '0';
+
+    // (3) 홈 하단 소비 임박 리스트 업데이트
+    const homeUrgentContainer = document.getElementById('home-urgent-list');
+    if (homeUrgentContainer) {
+      if (!currentUser) {
+        homeUrgentContainer.innerHTML = `
+          <div class="empty-msg">
+            아직 불러온 냉장고 정보가 없습니다.<br>
+            로그인하여 내 식재료를 관리해 보세요!<br><br>
+            <button class="outline-btn" onclick="openLoginModal()">로그인하기 &gt;</button>
+          </div>
+        `;
+      } else if (urgentItems.length === 0) {
+        homeUrgentContainer.innerHTML = '<div class="empty-msg">3일 이내 소비 임박 식재료가 없습니다.<br>나의 냉장고에서 식재료를 추가해 보세요! 🌿</div>';
+      } else {
+        homeUrgentContainer.innerHTML = urgentItems.slice(0, 4).map(item => {
+          const icon = getFoodIcon(item.name);
+          return `
+            <div class="ingredient-item">
+              <div class="ingredient-left">
+                <div class="food-thumb">${icon}</div>
+                <div class="food-info-col">
+                  <span class="food-name-text">${item.name}</span>
+                  <span class="food-expiry-text">${formatKoreanDate(item.expiryDate)}</span>
+                </div>
+              </div>
+              <span class="d-day-badge">${formatDdayBadge(item.daysLeft)}</span>
+            </div>
+          `;
+        }).join('');
+      }
+    }
+
+    // (4) 홈 식생활 유형 업데이트 (설문 결과 반영)
+    const homeDietType = document.getElementById('home-diet-type');
+    const homeDietDesc = document.getElementById('home-diet-desc');
+    const savedSurvey = getSavedSurvey();
+
+    if (savedSurvey && savedSurvey.breakfast && savedSurvey.outside && savedSurvey.dinner) {
+      const diag = buildSurveyDiagnosis(savedSurvey);
+      homeDietType.innerText = diag.typeTitle;
+      homeDietDesc.innerHTML = `아침 ${savedSurvey.breakfast} · 외식 ${savedSurvey.outside}<br>저녁: ${savedSurvey.dinner}`;
+    } else if (!currentUser) {
+      homeDietType.innerText = '분석 대기중';
+      homeDietDesc.innerHTML = '식생활 분석 탭에서 설문을 완료하면<br>6가지 식생활 유형 중 하나로 분석됩니다.';
+    } else if (ingredients.length === 0) {
+      homeDietType.innerText = '설문 · 데이터 수집 중';
+      homeDietDesc.innerHTML = '식생활 분석 설문을 완료하거나<br>냉장고에 식재료를 등록해 보세요!';
+    } else {
+      homeDietType.innerText = '설문 대기중';
+      homeDietDesc.innerHTML = `냉장고에 재료 ${ingredients.length}개가 있어요.<br>식생활 분석 탭에서 3문항 설문을 완료해 보세요!`;
+    }
+
+    // (5) 맞춤형 장보기 자동 갱신
+    renderSmartShopping();
+  }
+
+  // 6. 우측 상단 로그인 위젯
+  function renderAuthWidget() {
+    const authContainer = document.getElementById('auth-container');
+    const welcomeName = document.getElementById('welcome-user-name');
+
+    if (currentUser) {
+      welcomeName.innerText = currentUser.name + ' 님';
+      authContainer.innerHTML = `
+        <div class="auth-widget">
+          <span class="auth-user-name">👤 ${currentUser.name} 님</span>
+          <button class="auth-btn-sub" onclick="logout()">로그아웃</button>
+        </div>
+      `;
+    } else {
+      welcomeName.innerText = 'Fresh Fit';
+      authContainer.innerHTML = `
+        <button class="auth-btn" onclick="openLoginModal()">
+          👤 로그인 / 회원가입
+        </button>
+      `;
+    }
+  }
+
+  function openLoginModal() {
+    document.getElementById('login-name').value = '';
+    document.getElementById('login-phone').value = '';
+    document.getElementById('auth-modal').classList.add('show');
+    setTimeout(() => document.getElementById('login-name').focus(), 100);
+  }
+
+  function closeLoginModal() {
+    document.getElementById('auth-modal').classList.remove('show');
+  }
+
+  function processLogin() {
+    const name = document.getElementById('login-name').value.trim();
+    const phone = document.getElementById('login-phone').value.trim();
+
+    if (!name || !phone) {
+      showToast('이름과 전화번호를 모두 입력해주세요.');
+      return;
+    }
+
+    currentUser = { name, phone };
+    localStorage.setItem('freshfit_current_user', JSON.stringify(currentUser));
+
+    const savedItems = getStoredIngredients();
+    closeLoginModal();
+    loadSurveyForCurrentUser();
+    syncAllViews();
+
+    if (savedItems.length > 0) {
+      showToast(`다시 오신 걸 환영해요, ${name}님! 기존 냉장고 재료 ${savedItems.length}개를 불러왔습니다.`);
+    } else {
+      showToast(`환영합니다, ${name}님! 냉장고에 식재료를 추가해 보세요.`);
+    }
+  }
+
+  function logout() {
+    currentUser = null;
+    localStorage.removeItem('freshfit_current_user');
+    loadSurveyForCurrentUser();
+    syncAllViews();
+    showToast('로그아웃되었습니다. 화면이 초기 상태로 전환됩니다.');
+  }
+
+  // 7. 네비게이션 및 식재료 추가/삭제
+  function navigateTo(pageId) {
+    document.querySelectorAll('.nav-item').forEach(item => {
+      item.classList.toggle('active', item.dataset.page === pageId);
+    });
+
+    document.querySelectorAll('.page-section').forEach(sec => {
+      sec.classList.remove('active');
+    });
+    const target = document.getElementById('page-' + pageId);
+    if (target) target.classList.add('active');
+
+    document.getElementById('breadcrumb').innerText = `FRESH FIT > ${pageNames[pageId] || '홈'}`;
+    window.history.replaceState(null, '', '#' + pageId);
+
+    syncAllViews();
+    if (pageId === 'analysis') {
+      loadSurveyForCurrentUser();
+      if (!currentUser) showToast('식생활 분석은 로그인 후 이용할 수 있어요.');
+    }
+    if (pageId === 'shopping') renderSmartShopping();
+    if (pageId === 'recipe') fetchPublicRecipeDB();
+  }
+
+  function addIngredient() {
+    if (!currentUser) {
+      showToast('식재료를 저장하려면 먼저 로그인해주세요!');
+      openLoginModal();
+      return;
+    }
+
+    const nameInput = document.getElementById('new-food-name');
+    const dateInput = document.getElementById('new-food-date');
+    const name = nameInput.value.trim();
+    const expiryDate = dateInput.value;
+
+    if (!name) {
+      showToast('식재료명을 입력해주세요.');
+      nameInput.focus();
+      return;
+    }
+    if (!expiryDate) {
+      showToast('유통기한 날짜를 선택해주세요.');
+      return;
+    }
+
+    const rawIngredients = getStoredIngredients();
+    rawIngredients.push({ name, expiryDate });
+    saveStoredIngredients(rawIngredients);
+
+    const daysLeft = calculateRemainingDays(expiryDate);
+    nameInput.value = '';
+    dateInput.value = getTodayISO(7);
+    syncAllViews();
+    showToast(`${getFoodIcon(name)} ${name} (${formatKoreanDate(expiryDate)}, ${formatDdayBadge(daysLeft)}) 저장 완료!`);
+  }
+
+  function removeIngredient(originalIndex) {
+    if (!currentUser) return;
+    const rawIngredients = getStoredIngredients();
+    const removed = rawIngredients.splice(originalIndex, 1);
+    saveStoredIngredients(rawIngredients);
+    syncAllViews();
+    if (removed[0]) showToast(`${removed[0].name} 항목이 삭제되었습니다.`);
+  }
+
+  // 8. 공공 DB 레시피 & AI 셰프 챗봇
+  async function fetchPublicRecipeDB() {
+    const keyword = document.getElementById('recipe-keyword').value.trim() || '양파';
+    const apiKey = localStorage.getItem('freshfit_api_key') || 'sample';
+    const resultContainer = document.getElementById('recipe-results');
+
+    resultContainer.innerHTML = '<p>공공 데이터베이스에서 레시피를 불러오는 중...</p>';
+    const apiUrl = `https://openapi.foodsafetykorea.go.kr/api/${apiKey}/COOKRCP01/json/1/6/RCP_PARTS_DTLS=${encodeURIComponent(keyword)}`;
+
+    try {
+      const response = await fetch(apiUrl);
+      const data = await response.json();
+
+      if (data.COOKRCP01 && data.COOKRCP01.row) {
+        const rows = data.COOKRCP01.row;
+        resultContainer.innerHTML = rows.map(r => `
+          <div class="recipe-card">
+            <span class="recipe-tag">${r.RCP_PAT2 || '건강요리'} · ${r.INFO_ENG || '320'}kcal</span>
+            <h4 style="margin-bottom:8px;">${r.RCP_NM}</h4>
+            <p style="font-size:13px; color:#666; line-height:1.4;">주재료: ${r.RCP_PARTS_DTLS.slice(0, 60)}...</p>
+          </div>
+        `).join('');
+        return;
+      }
+      throw new Error('Fallback');
+    } catch (e) {
+      const fallbackRecipes = [
+        { name: `${keyword} 듬뿍 닭가슴살 샐러드`, category: '반찬/샐러드', kcal: '285kcal', desc: `${keyword}, 양상추, 당근을 채 썰어 오리엔탈 드레싱과 곁들인 고단백 식단` },
+        { name: `채소 가득 ${keyword} 달걀 볶음밥`, category: '일품요리', kcal: '410kcal', desc: `소비 임박한 ${keyword}와 당근을 다져 현미밥과 함께 볶아낸 영양 한 끼` },
+        { name: `저염 ${keyword} 채소 스프`, category: '국&찌개', kcal: '190kcal', desc: `${keyword}, 토마토, 브로콜리를 푹 끓여 식이섬유를 극대화한 해독 스프` }
+      ];
+
+      resultContainer.innerHTML = fallbackRecipes.map(r => `
+        <div class="recipe-card">
+          <span class="recipe-tag">${r.category} · ${r.kcal}</span>
+          <h4 style="margin-bottom:8px;">${r.name}</h4>
+          <p style="font-size:13px; color:#666; line-height:1.4;">${r.desc}</p>
+        </div>
+      `).join('');
+    }
+  }
+
+  function appendChat(sender, htmlText) {
+    const chatBox = document.getElementById('chat-box');
+    const div = document.createElement('div');
+    div.className = `chat-msg ${sender}`;
+    div.innerHTML = htmlText;
+    chatBox.appendChild(div);
+    chatBox.scrollTop = chatBox.scrollHeight;
+  }
+
+  function sendQuickPrompt(text) {
+    document.getElementById('chat-input').value = text;
+    sendChatMessage();
+  }
+
+  function askWithMyFridge() {
+    if (!currentUser) {
+      showToast('로그인 후 내 냉장고 재료를 불러올 수 있어요!');
+      openLoginModal();
+      return;
+    }
+    const ingredients = getStoredIngredients();
+    if (ingredients.length === 0) {
+      showToast('나의 냉장고에 등록된 식재료가 먼저 있어야 해요!');
+      return;
+    }
+    const listStr = ingredients.map(i => i.name).join(', ');
+    const prompt = `현재 내 냉장고에 [${listStr}]가 있어. 이 재료들만 활용해서 만들 수 있는 현실적인 요리 추천해줘!`;
+    document.getElementById('chat-input').value = prompt;
+    sendChatMessage();
+  }
+
+  async function sendChatMessage() {
+    const input = document.getElementById('chat-input');
+    const userText = input.value.trim();
+    if (!userText) return;
+
+    appendChat('user', userText);
+    input.value = '';
+
+    const geminiKey = localStorage.getItem('freshfit_gemini_key');
+    if (geminiKey) {
+      const loadingId = 'loading-' + Date.now();
+      appendChat('ai', `<span id="${loadingId}">AI 셰프가 레시피를 구상하고 있어요... 🍳</span>`);
+      try {
+        const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${geminiKey}`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            contents: [{ parts: [{ text: `당신은 친절한 'Fresh Fit AI 셰프'입니다. 사용자가 가진 최소한의 재료와 기본 양념으로 만들 수 있는 레시피를 한국어로 보기 쉽게 추천해주세요.\n\n질문: ${userText}` }] }]
+          })
+        });
+        const data = await res.json();
+        const reply = data.candidates?.[0]?.content?.parts?.[0]?.text;
+        if (reply) {
+          document.getElementById(loadingId).parentElement.innerHTML = reply.replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>').replace(/\n/g, '<br>');
+          return;
+        }
+      } catch (err) {
+        document.getElementById(loadingId).parentElement.remove();
+      }
+    }
+
+    setTimeout(() => {
+      const hasEgg = userText.includes('계란') || userText.includes('달걀');
+      const hasCarrot = userText.includes('당근');
+      if (hasEgg && hasCarrot) {
+        appendChat('ai', `<strong>🥚🥕 계란 + 당근만으로 만드는 초간단 요리!</strong><br><br>1. <strong>당근 채 계란말이:</strong> 얇게 채 썬 당근을 기름에 살짝 볶은 뒤 소금 간한 계란물을 부어 돌돌 말아주세요.<br>2. <strong>간장 당근 계란 덮밥:</strong> 당근과 계란을 스크램블처럼 볶다가 간장 1스푼, 설탕 0.5스푼을 넣고 따뜻한 밥 위에 올리면 완성입니다!`);
+      } else {
+        appendChat('ai', `<strong>👨‍🍳 맞춤 초간단 집밥 솔루션!</strong><br><br>말씀하신 재료를 먹기 좋게 썰어 식용유에 달달 볶은 뒤, 집에 있는 <strong>기본 양념(간장 1.5스푼 + 설탕 0.5스푼)</strong>을 넣고 밥과 함께 볶거나 조려 드시면 10분 만에 근사한 한 끼가 완성됩니다! 🍲`);
+      }
+    }, 350);
+  }
+
+  function saveApiKey() {
+    localStorage.setItem('freshfit_api_key', document.getElementById('api-key-input').value.trim());
+    showToast('공공 API 키가 저장되었습니다.');
+  }
+
+  function saveGeminiKey() {
+    localStorage.setItem('freshfit_gemini_key', document.getElementById('gemini-key-input').value.trim());
+    showToast('Gemini AI 키가 저장되었습니다.');
+  }
+
+  function showToast(msg) {
+    const toast = document.getElementById('toast');
+    toast.innerText = msg;
+    toast.classList.add('show');
+    setTimeout(() => toast.classList.remove('show'), 2800);
+  }
+
+  window.addEventListener('DOMContentLoaded', () => {
+    const dateInput = document.getElementById('new-food-date');
+    if (dateInput) dateInput.value = getTodayISO(7);
+
+    loadSurveyForCurrentUser();
+    syncAllViews();
+
+    const hash = window.location.hash.replace('#', '');
+    if (hash && pageNames[hash]) navigateTo(hash);
+  });
+</script>
+</body>
+</html>
