@@ -1,0 +1,33 @@
+# Raw Data
+data/
+raw_data/
+*.csv
+*.xlsx
+*.xls
+*.sav
+*.sas7bdat
+*.parquet
+
+# Python Cache
+__pycache__/
+*.pyc
+
+# Jupyter Notebook
+.ipynb_checkpoints/
+
+# Virtual Environment
+.venv/
+venv/
+
+# Private Information
+.env
+.env.*
+.streamlit/secrets.toml
+
+# Operating System
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/
